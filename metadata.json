@@ -1,0 +1,6 @@
+{
+  "name": "Calcolatore Lotti Ciclo Valute",
+  "description": "Web-app per calcolare i lotti esatti e arrotondati che chiudono l'esposizione di un ciclo chiuso di N valute distinte.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
