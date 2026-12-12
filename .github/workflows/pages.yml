@@ -26,7 +26,21 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install
-        run: npm ci
+        run: |
+          npm ci
+          node <<'EOF'
+          const { execSync } = require('node:child_process');
+          const specs = [
+            ['rolldown', '@rolldown/binding-linux-x64-gnu'],
+            ['@tailwindcss/oxide', '@tailwindcss/oxide-linux-x64-gnu'],
+            ['lightningcss', 'lightningcss-linux-x64-gnu'],
+          ];
+          const args = specs.map(([pkg, binding]) => {
+            const version = require(`./node_modules/${pkg}/package.json`).optionalDependencies[binding];
+            return `${binding}@${version}`;
+          });
+          execSync(`npm install --no-save --include=optional ${args.join(' ')}`, { stdio: 'inherit' });
+          EOF
       - name: Build
         run: npm run build
       - name: Upload artifact
