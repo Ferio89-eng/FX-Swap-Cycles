@@ -4,9 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(({ command }) => {
+export default defineConfig(() => {
   return {
-    base: command === 'build' ? '/FX-Cycle-Lots/' : '/',
+    base: process.env.GITHUB_PAGES === 'true' ? '/FX-Swap-Cycles/' : '/',
     plugins: [
       react(),
       tailwindcss(),
@@ -29,7 +29,13 @@ export default defineConfig(({ command }) => {
         },
       },
     ],
+    // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
+    // with HMR disabled cannot split React across mismatched .vite/deps hashes.
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+    },
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },

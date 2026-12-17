@@ -1,6 +1,6 @@
 {
-  "name": "Calcolatore Lotti Ciclo Valute",
-  "description": "Web-app per calcolare i lotti esatti e arrotondati che chiudono l'esposizione di un ciclo chiuso di N valute distinte.",
+  "name": "FX Swap Cycles",
+  "description": "Strumento locale per la ricerca di cicli valutari a swap positivo e il calcolo dei lotti a esposizione neutra.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

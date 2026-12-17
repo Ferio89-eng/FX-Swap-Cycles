@@ -42,6 +42,8 @@ jobs:
           execSync(`npm install --no-save --include=optional ${args.join(' ')}`, { stdio: 'inherit' });
           EOF
       - name: Build
+        env:
+          GITHUB_PAGES: 'true'
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
